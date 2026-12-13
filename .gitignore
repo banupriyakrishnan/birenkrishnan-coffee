@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env*
+
+# Original photos and videos in the main folder (the site uses the copies in public/)
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+
+# Old single-file version of the page, not used by the site
+/index.html

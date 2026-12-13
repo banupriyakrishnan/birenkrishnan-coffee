@@ -1,0 +1,224 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-bitter), Georgia, serif;
+  --color-espresso: #2a1a13;
+  --color-mocha: #6b4430;
+  --color-latte: #c9a583;
+  --color-sand: #efe0c9;
+  --color-cream: #faf3e7;
+  --color-milk: #fffaf1;
+  --color-gold: #d9ac55;
+}
+
+/* Short windows: small laptops, phones held sideways */
+@custom-variant short (@media (max-height: 520px));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-cream text-espresso antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold tracking-[-0.012em] text-balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-latte);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Gentle entrance and scroll movement, only for people who allow motion */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.7s ease-out backwards;
+  }
+}
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/* Logo motion in the hero and footer */
+.logo-glow {
+  background: radial-gradient(closest-side, rgb(224 169 90 / 0.6), rgb(224 169 90 / 0.18) 70%, transparent);
+}
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-40deg);
+  }
+}
+@keyframes logo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes logo-float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes logo-glow {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.93);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-in {
+    animation: logo-in 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+  }
+  .logo-spin {
+    animation: logo-spin 36s linear infinite;
+  }
+  .logo-float {
+    animation: logo-float 6s ease-in-out infinite;
+  }
+  .logo-glow {
+    animation: logo-glow 5s ease-in-out infinite;
+  }
+  /* Footer logo: a little faster because it is small; holds still under the pointer */
+  .logo-link .logo-spin {
+    animation-duration: 20s;
+  }
+  .logo-link:is(:hover, :focus-visible) :is(.logo-spin, .logo-float, .logo-glow) {
+    animation-play-state: paused;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-lg px-6 font-bold whitespace-nowrap transition-colors;
+}
+@utility field {
+  @apply mt-1.5 block h-12 w-full rounded-lg border border-latte bg-milk px-3 text-base font-normal;
+}
+
+/* Metallic gold, matched to the rings in the logo */
+:root {
+  --golden: linear-gradient(120deg, #b98a38, #e3c078 45%, #c9983f 70%, #b98a38);
+}
+.golden,
+.btn-gold,
+.brown-sheen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--golden);
+}
+.brown-sheen {
+  background: linear-gradient(120deg, #5f3b29, #7a4e37 50%, #5f3b29);
+}
+/* Gold lettering for dark backgrounds */
+.golden-text {
+  background: linear-gradient(90deg, #d9ac55, #d9ac55 35%, #fff0c4 50%, #d9ac55 65%, #d9ac55) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Main call-to-action: gold, with an arrow that leans forward */
+.btn-gold {
+  color: var(--color-espresso);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+.btn-gold:hover {
+  filter: brightness(1.08);
+}
+.btn-gold .arrow {
+  transition: transform 0.2s;
+}
+/* A band of light crosses the gold, rests, then crosses again */
+@keyframes shimmer {
+  from {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  60%,
+  to {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+@keyframes shimmer-text {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.92);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .golden::before,
+  .btn-gold::before,
+  .brown-sheen::before {
+    content: '';
+    position: absolute;
+    z-index: -1; /* above the gold, below the lettering */
+    inset: 0 auto 0 0;
+    width: 50%;
+    background: linear-gradient(90deg, transparent, rgb(255 246 214 / 0.85), transparent);
+    animation: shimmer 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .brown-sheen::before {
+    background: linear-gradient(90deg, transparent, rgb(227 192 120 / 0.3), transparent);
+    animation-duration: 4.5s;
+  }
+  .golden-text {
+    animation: shimmer-text 4s linear infinite;
+  }
+  .btn-gold:hover .arrow {
+    transform: translateX(5px);
+  }
+  .pop-in[open] {
+    animation: pop-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+
+/* Offer coupon: notches where the coloured stub meets the rest */
+.ticket {
+  --stub: 7rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  mask:
+    radial-gradient(circle 11px at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 11px at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 40rem) {
+  .ticket {
+    --stub: 10rem;
+  }
+}
